@@ -8,8 +8,8 @@ Ein einfacher Texteditor für macOS. Eine .txt-Datei öffnen, schreiben und mit 
 
 ## Download für macOS
 
-- **[Für Apple Silicon (M-Serie) herunterladen](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Für Intel herunterladen](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Für Apple Silicon (M-Serie) herunterladen](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Für Intel herunterladen](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 Erfordert macOS 12 oder neuer. [Zur neuesten Version](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ My Notepad ist entstanden, weil uns ein Texteditor fehlte, der ohne Umwege zur S
 
 - **Rückgängig** und **Wiederholen**, **Ausschneiden**, **Kopieren**, **Einfügen**, **Löschen** und **Alles auswählen**.
 - **Uhrzeit/Datum** fügt Uhrzeit und Datum an der Cursorposition ein.
+- **Automatische Einrückung und Listen**: Die Eingabetaste behält die Einrückung der Zeile bei und wiederholt am Ende einer Zeile, die mit `-`, `*`, `+` oder `•` beginnt, das Aufzählungszeichen. Die Eingabetaste auf einem leeren Aufzählungszeichen beendet die Liste. Bei einem markierten Block rückt **Tab** ein und **Umschalt+Tab** wieder aus. Im Menü Format lässt es sich für das ursprüngliche Verhalten ausschalten.
 - Wirklich reiner Text: keine Rechtschreibprüfung, keine automatischen Ersetzungen und keine versteckte Formatierung.
 
 ### Suchen und Ersetzen

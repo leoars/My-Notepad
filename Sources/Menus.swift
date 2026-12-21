@@ -133,6 +133,9 @@ extension Notepad {
       self.applyWrap()
       self.announcePreferences()
     }
+    add(2, "Automatic Indentation and Lists") {
+      self.defaults.set(!Indentation.enabled, forKey: Indentation.key)
+    }
     add(2, "Font…", "", fontDialog)
     gap(2)
     add(2, "Increase Font Size") { self.changeFontSize(by: 1) }
@@ -185,6 +188,7 @@ extension Notepad {
       item.state = statusVisible ? .on : .off
       return !wrapping
     case "Word Wrap": item.state = wrapping ? .on : .off
+    case "Automatic Indentation and Lists": item.state = Indentation.enabled ? .on : .off
     case "Go To…": return !wrapping
     case "New Window", "Settings…", "Check for Updates…": return owner != nil
     case "Undo": return editor.undoManager?.canUndo ?? false

@@ -111,3 +111,113 @@ final class EditorTextView: NSTextView {
     return pos
   }
 }
+
+/// The rules of automatic indentation and bullet lists, apart from the view so they can be tested.
+enum Indentation {
+  static let key = "autoIndent"
+  static var enabled: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+  static let bullets: Set<Character> = ["-", "*", "+", "•"]
+  /// Shift-Tab takes away one tab or up to this many spaces.
+  static let spaces = 4
+
+  private static func isBlank(_ c: Character) -> Bool { c == " " || c == "\t" }
+
+  /// The spaces and tabs a line starts with.
+  static func indent(of line: String) -> String { String(line.prefix(while: isBlank)) }
+
+  /// The bullet a line starts with after its indentation, with the blanks that follow it.
+  static func bullet(of line: String) -> String? {
+    let rest = line.drop(while: isBlank)
+    guard let mark = rest.first, bullets.contains(mark) else { return nil }
+    let blanks = rest.dropFirst().prefix(while: isBlank)
+    return blanks.isEmpty ? nil : String(mark) + blanks
+  }
+
+  /// What Return does, given the text of the line before the caret and whether the caret is at
+  /// the end of the line: how many characters before the caret go away and what is typed. The
+  /// new line repeats the indentation, and at the end of a bullet line also the bullet. Return
+  /// on a bullet with nothing after it removes the bullet, which ends the list.
+  static func onReturn(before: String, atEnd: Bool) -> (deleting: Int, inserting: String) {
+    let indent = indent(of: before)
+    guard atEnd, let bullet = bullet(of: before) else { return (0, "\n" + indent) }
+    if before == indent + bullet { return (bullet.utf16.count, "") }
+    return (0, "\n" + indent + bullet)
+  }
+
+  /// A block of whole lines one level further in, or one level back. Empty lines stay empty.
+  static func shifted(_ block: String, inward: Bool) -> String {
+    block.components(separatedBy: "\n").map { line -> String in
+      if inward { return line.isEmpty ? line : "\t" + line }
+      if line.hasPrefix("\t") { return String(line.dropFirst()) }
+      return String(line.dropFirst(min(spaces, line.prefix { $0 == " " }.count)))
+    }.joined(separator: "\n")
+  }
+}
+
+extension EditorTextView {
+  override func insertNewline(_ sender: Any?) {
+    guard Indentation.enabled, !hasMarkedText() else { return super.insertNewline(sender) }
+    let text = string as NSString
+    let selection = selectedRange()
+    let start = text.lineRange(for: NSRange(location: selection.location, length: 0)).location
+    let end = NSMaxRange(selection)
+    let before = text.substring(with: NSRange(location: start, length: selection.location - start))
+    let step = Indentation.onReturn(
+      before: before, atEnd: end == text.length || text.character(at: end) == 10)
+    insertText(
+      step.inserting,
+      replacementRange: NSRange(
+        location: selection.location - step.deleting, length: selection.length + step.deleting))
+  }
+
+  /// Tab indents the selected block: a selection that spans lines or covers a whole line.
+  /// Any other selection is replaced by a tab, as before.
+  override func insertTab(_ sender: Any?) {
+    let text = string as NSString
+    let selection = selectedRange()
+    guard Indentation.enabled, !hasMarkedText(), selection.length > 0 else {
+      return super.insertTab(sender)
+    }
+    let lines = selectedLines()
+    var contentsEnd = 0
+    text.getLineStart(nil, end: nil, contentsEnd: &contentsEnd, for: lines)
+    let spansLines = text.substring(with: lines).dropLast().contains("\n")
+    guard spansLines || (selection.location == lines.location && NSMaxRange(selection) >= contentsEnd)
+    else { return super.insertTab(sender) }
+    shiftLines(inward: true)
+  }
+
+  /// Shift-Tab takes one level of indentation from the selected lines, or from the caret's line.
+  override func insertBacktab(_ sender: Any?) {
+    guard Indentation.enabled, !hasMarkedText() else { return super.insertBacktab(sender) }
+    shiftLines(inward: false)
+  }
+
+  /// The whole lines the selection touches. A selection that ends right after a line break
+  /// does not reach into the next line.
+  private func selectedLines() -> NSRange {
+    let text = string as NSString
+    var selection = selectedRange()
+    if selection.length > 0 && text.character(at: NSMaxRange(selection) - 1) == 10 {
+      selection.length -= 1
+    }
+    return text.lineRange(for: selection)
+  }
+
+  private func shiftLines(inward: Bool) {
+    let text = string as NSString
+    let selection = selectedRange()
+    let lines = selectedLines()
+    let old = text.substring(with: lines)
+    let new = Indentation.shifted(old, inward: inward)
+    guard new != old, shouldChangeText(in: lines, replacementString: new) else { return }
+    textStorage?.replaceCharacters(in: lines, with: new)
+    didChangeText()
+    if selection.length > 0 {
+      setSelectedRange(NSRange(location: lines.location, length: (new as NSString).length))
+    } else {
+      let moved = selection.location + (new as NSString).length - lines.length
+      setSelectedRange(NSRange(location: max(lines.location, moved), length: 0))
+    }
+  }
+}

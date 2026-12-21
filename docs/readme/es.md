@@ -8,8 +8,8 @@ Un editor de texto sencillo para macOS. Abre un .txt, escribe y guarda con los a
 
 ## Descargar para macOS
 
-- **[Descargar para Apple Silicon (serie M)](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Descargar para Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Descargar para Apple Silicon (serie M)](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Descargar para Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 Requiere macOS 12 o posterior. [Ver la última versión](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ My Notepad nació de echar en falta un editor de texto que vaya directo al grano
 
 - **Deshacer** y **Rehacer**, **Cortar**, **Copiar**, **Pegar**, **Eliminar** y **Seleccionar todo**.
 - **Hora y fecha** inserta la hora y la fecha en la posición del cursor.
+- **Sangría y listas automáticas**: Intro mantiene la sangría de la línea y, al final de una línea que empieza con `-`, `*`, `+` o `•`, repite la viñeta. Intro en una viñeta vacía termina la lista. Con un bloque seleccionado, **Tab** lo sangra y **Mayús+Tab** quita la sangría. Desactívalo en el menú Formato para el comportamiento original.
 - Texto plano de verdad: sin corrector ortográfico, sin sustituciones automáticas y sin formato oculto.
 
 ### Buscar y reemplazar

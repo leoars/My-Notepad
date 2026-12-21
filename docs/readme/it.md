@@ -8,8 +8,8 @@ Un editor di testo semplice per macOS. Apri un .txt, scrivi e salva con le scorc
 
 ## Scarica per macOS
 
-- **[Scarica per Apple Silicon (serie M)](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Scarica per Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Scarica per Apple Silicon (serie M)](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Scarica per Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 Richiede macOS 12 o successivo. [Vedi la versione più recente](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ My Notepad è nato dalla mancanza di un editor di testo che vada dritto al punto
 
 - **Annulla** e **Ripristina**, **Taglia**, **Copia**, **Incolla**, **Elimina** e **Seleziona tutto**.
 - **Ora/data** inserisce l’ora e la data nella posizione del cursore.
+- **Rientro ed elenchi automatici**: Invio mantiene il rientro della riga e, alla fine di una riga che inizia con `-`, `*`, `+` o `•`, ripete il punto elenco. Invio su un punto elenco vuoto chiude l’elenco. Con un blocco selezionato, **Tab** lo fa rientrare e **Maiusc+Tab** riduce il rientro. Si disattiva dal menu Formato per il comportamento originale.
 - Testo semplice per davvero: niente correttore ortografico, niente sostituzioni automatiche e niente formattazione nascosta.
 
 ### Trova e sostituisci

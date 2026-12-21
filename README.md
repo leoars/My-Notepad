@@ -8,8 +8,8 @@ Um editor de texto simples para macOS. Abra um .txt, escreva e salve com os atal
 
 ## Baixar para macOS
 
-- **[Baixar para Apple Silicon (série M)](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Baixar para Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Baixar para Apple Silicon (série M)](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Baixar para Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 Requer macOS 12 ou posterior. [Ver a versão mais recente](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ O My Notepad nasceu da falta que faz um editor de texto direto ao ponto. Para an
 
 - **Desfazer** e **Refazer**, **Recortar**, **Copiar**, **Colar**, **Excluir** e **Selecionar tudo**.
 - **Hora/data** insere a hora e a data na posição do cursor.
+- **Indentação e listas automáticas**: Enter mantém a indentação da linha e, no fim de uma linha que começa com `-`, `*`, `+` ou `•`, repete o marcador. Enter em um marcador vazio encerra a lista. Com um bloco selecionado, **Tab** indenta e **Shift+Tab** desfaz a indentação. Desligue no menu Formatar para o comportamento original.
 - Texto simples de verdade: sem corretor ortográfico, sem substituições automáticas e sem formatação escondida.
 
 ### Localizar e substituir

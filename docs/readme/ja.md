@@ -8,8 +8,8 @@ macOS 用のシンプルなテキストエディタです。.txt ファイルを
 
 ## macOS 版のダウンロード
 
-- **[Apple シリコン（M シリーズ）用をダウンロード](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Intel 用をダウンロード](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Apple シリコン（M シリーズ）用をダウンロード](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Intel 用をダウンロード](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 macOS 12 以降に対応しています。 [最新版を見る](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ My Notepad は、余計なもののないテキストエディタが欲しいと
 
 - **元に戻す** と **やり直す**、**切り取り**、**コピー**、**貼り付け**、**削除**、**すべて選択**。
 - **時刻と日付** は、カーソル位置に現在の時刻と日付を挿入します。
+- **自動インデントとリスト**：Return キーで行のインデントを引き継ぎ、`-`、`*`、`+`、`•` で始まる行の末尾では同じ記号を次の行に付けます。記号だけの行で Return キーを押すとリストが終わります。ブロックを選択して **Tab** でインデント、**Shift+Tab** でインデント解除。「書式」メニューでオフにすると元の動作に戻ります。
 - 本当のプレーンテキストです。スペルチェックも、自動置換も、隠れた書式もありません。
 
 ### 検索と置換

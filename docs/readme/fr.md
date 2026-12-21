@@ -8,8 +8,8 @@ Un éditeur de texte simple pour macOS. Ouvrez un .txt, écrivez et enregistrez 
 
 ## Télécharger pour macOS
 
-- **[Télécharger pour Apple Silicon (série M)](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Télécharger pour Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Télécharger pour Apple Silicon (série M)](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Télécharger pour Intel](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 Nécessite macOS 12 ou une version ultérieure. [Voir la dernière version](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ My Notepad est né du manque d’un éditeur de texte qui va droit au but. Pour 
 
 - **Annuler** et **Rétablir**, **Couper**, **Copier**, **Coller**, **Supprimer** et **Tout sélectionner**.
 - **Heure/Date** insère l’heure et la date à la position du curseur.
+- **Indentation et listes automatiques** : Entrée conserve l’indentation de la ligne et, à la fin d’une ligne qui commence par `-`, `*`, `+` ou `•`, répète la puce. Entrée sur une puce vide termine la liste. Avec un bloc sélectionné, **Tab** l’indente et **Maj+Tab** le désindente. Désactivez-la dans le menu Format pour retrouver le comportement d’origine.
 - Du vrai texte brut : pas de correcteur orthographique, pas de substitutions automatiques, pas de mise en forme cachée.
 
 ### Rechercher et remplacer

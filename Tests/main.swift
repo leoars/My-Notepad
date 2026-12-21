@@ -125,7 +125,7 @@ _ = NSApplication.shared
 let draftFolder = FileManager.default.temporaryDirectory.appendingPathComponent("MyNotepadDrafts-\(getpid())")
 DraftStore.directory = draftFolder
 let settings = UserDefaults.standard
-let touched = ["wrap", "status", "fontName", "fontSize", SettingsPanel.key]
+let touched = ["wrap", "status", "fontName", "fontSize", Indentation.key, SettingsPanel.key]
 for key in touched { settings.removeObject(forKey: key) }
 settings.set(true, forKey: "status")
 
@@ -214,6 +214,85 @@ do {
   check(item("Format", "Word Wrap").map { _ = app.validateMenuItem($0); return $0.state == .on } == true, "Word Wrap shows its mark when on")
   settings.set(false, forKey: "wrap")
   app.applyWrap()
+}
+
+// Automatic indentation, bullet lists and block indentation
+do {
+  check(Indentation.onReturn(before: "\t  text", atEnd: true) == (0, "\n\t  "), "Return repeats the tabs and spaces the line starts with")
+  check(Indentation.onReturn(before: "    ", atEnd: false) == (0, "\n    "), "also in the middle of a line")
+  check(Indentation.onReturn(before: "  ", atEnd: false).inserting == "\n  ", "a caret inside the indentation repeats only what is before it")
+  for mark in ["-", "*", "+", "•"] {
+    check(Indentation.onReturn(before: "  \(mark) item", atEnd: true) == (0, "\n  \(mark) "), "Return at the end of a \(mark) line starts the next one with the same bullet")
+  }
+  check(Indentation.onReturn(before: "-   item", atEnd: true).inserting == "\n-   ", "the blanks after the bullet are repeated too")
+  check(Indentation.onReturn(before: "  - it", atEnd: false) == (0, "\n  "), "Return in the middle of a bullet line repeats only the indentation")
+  check(Indentation.onReturn(before: "\t- ", atEnd: true) == (2, ""), "Return on an empty bullet removes it and ends the list")
+  check(Indentation.onReturn(before: "-item", atEnd: true) == (0, "\n") && Indentation.onReturn(before: "-- x", atEnd: true) == (0, "\n"),
+    "a hyphen without a space after it is not a bullet")
+  check(Indentation.shifted("a\n\n\tb\n", inward: true) == "\ta\n\n\t\tb\n", "indenting a block adds a tab to every line that has text")
+  check(Indentation.shifted("\t\ta\n      b\n  c\nd", inward: false) == "\ta\n  b\nc\nd", "unindenting takes away one tab or up to four spaces")
+
+  func type(_ text: String, _ selection: NSRange? = nil) {
+    var file = TextFile()
+    file.text = text
+    app.install(file, nil)
+    app.window.makeFirstResponder(app.editor)
+    app.editor.setSelectedRange(selection ?? NSRange(location: (text as NSString).length, length: 0))
+  }
+  type("  - one")
+  app.editor.insertNewline(nil)
+  check(app.editor.string == "  - one\n  - " && app.edited, "Return in the editor continues the list")
+  app.editor.insertNewline(nil)
+  check(app.editor.string == "  - one\n  " && app.editor.selectedRange().location == 10, "and a second Return ends it, keeping the indentation")
+  type("\tab", NSRange(location: 2, length: 0))
+  app.editor.insertNewline(nil)
+  check(app.editor.string == "\ta\n\tb" && app.editor.selectedRange().location == 4, "Return in the middle of a line indents the rest of it")
+  type("- one\n- two", NSRange(location: 5, length: 0))
+  app.editor.insertNewline(nil)
+  check(app.editor.string == "- one\n- \n- two", "Return at the end of a line in the middle of the text continues the list")
+
+  type("one\ntwo\nthree", NSRange(location: 1, length: 5))
+  app.editor.insertTab(nil)
+  check(app.editor.string == "\tone\n\ttwo\nthree" && app.editor.selectedRange() == NSRange(location: 0, length: 10),
+    "Tab indents the lines the selection touches and leaves those lines selected")
+  app.editor.insertTab(nil)
+  check(app.editor.string == "\t\tone\n\t\ttwo\nthree", "so Tab again indents them once more")
+  // Without an event loop the two steps are one group for Undo; in the app each key is its own.
+  app.editor.undoManager?.undo()
+  check(app.editor.string == "one\ntwo\nthree", "Undo takes the indentation back")
+  type("\tone\n  two\nthree", NSRange(location: 2, length: 6))
+  app.editor.insertBacktab(nil)
+  check(app.editor.string == "one\ntwo\nthree" && app.editor.selectedRange() == NSRange(location: 0, length: 8), "Shift-Tab unindents the selected block")
+  type("one\ntwo\nthree", NSRange(location: 0, length: 4))
+  app.editor.insertTab(nil)
+  check(app.editor.string == "\tone\ntwo\nthree", "a selection that ends after a line break leaves the next line alone")
+  type("one two", NSRange(location: 0, length: 7))
+  app.editor.insertTab(nil)
+  check(app.editor.string == "\tone two", "a whole line selected is a block too")
+  type("one two", NSRange(location: 0, length: 3))
+  app.editor.insertTab(nil)
+  check(app.editor.string == "\t two", "Tab over part of a line still replaces the selection")
+  type("one")
+  app.editor.insertTab(nil)
+  check(app.editor.string == "one\t", "Tab without a selection still types a tab")
+  type("    one", NSRange(location: 6, length: 0))
+  app.editor.insertBacktab(nil)
+  check(app.editor.string == "one" && app.editor.selectedRange() == NSRange(location: 2, length: 0), "Shift-Tab without a selection unindents the caret's line and the caret follows")
+
+  let toggle = item("Format", "Automatic Indentation and Lists")
+  check(toggle.map { _ = app.validateMenuItem($0); return $0.state == .on } == true, "automatic indentation is on until turned off")
+  toggle.map(app.invoke)
+  check(!Indentation.enabled && toggle.map { _ = app.validateMenuItem($0); return $0.state == .off } == true, "its Format item turns it off")
+  type("  - one")
+  app.editor.insertNewline(nil)
+  check(app.editor.string == "  - one\n", "and then Return only breaks the line")
+  type("one\ntwo", NSRange(location: 0, length: 7))
+  app.editor.insertTab(nil)
+  app.editor.insertBacktab(nil)
+  check(app.editor.string == "\t", "and Tab replaces even a selection of several lines")
+  toggle.map(app.invoke)
+  check(Indentation.enabled, "and turns it on again")
+  app.install(TextFile(), nil)
 }
 
 // Document state, status bar and the .LOG diary

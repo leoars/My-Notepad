@@ -8,8 +8,8 @@ macOS용 간단한 텍스트 편집기입니다. .txt 파일을 열고, 쓰고, 
 
 ## macOS용 다운로드
 
-- **[Apple Silicon(M 시리즈)용 다운로드](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-arm64.pkg)**
-- **[Intel용 다운로드](https://github.com/leoars/My-Notepad/releases/download/1.0.7/My-Notepad-1.0.7-x86_64.pkg)**
+- **[Apple Silicon(M 시리즈)용 다운로드](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-arm64.pkg)**
+- **[Intel용 다운로드](https://github.com/leoars/My-Notepad/releases/download/1.0.8/My-Notepad-1.0.8-x86_64.pkg)**
 
 macOS 12 이상이 필요합니다. [최신 릴리스 보기](https://github.com/leoars/My-Notepad/releases/latest)
 
@@ -37,6 +37,7 @@ My Notepad는 군더더기 없는 텍스트 편집기가 아쉬워서 시작한 
 
 - **실행 취소** 와 **다시 실행**, **잘라내기**, **복사**, **붙여넣기**, **삭제**, **모두 선택**.
 - **시간/날짜** 는 커서 위치에 현재 시간과 날짜를 삽입합니다.
+- **자동 들여쓰기 및 목록**: Return 키를 누르면 줄의 들여쓰기가 유지되고, `-`, `*`, `+`, `•`로 시작하는 줄의 끝에서는 같은 기호가 다음 줄에 붙습니다. 기호만 있는 줄에서 Return 키를 누르면 목록이 끝납니다. 블록을 선택하고 **Tab**으로 들여쓰고 **Shift+Tab**으로 내어 씁니다. 서식 메뉴에서 끄면 원래 동작으로 돌아갑니다.
 - 진짜 일반 텍스트입니다. 맞춤법 검사도, 자동 대치도, 숨은 서식도 없습니다.
 
 ### 찾기 및 바꾸기
